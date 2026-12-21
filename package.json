@@ -6,7 +6,7 @@
   "author": "SINTARuang",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis",
+    "build:win": "electron-builder --win nsis --publish always",
     "build:linux": "electron-builder --linux AppImage"
   },
   "build": {
