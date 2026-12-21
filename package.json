@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "A simple desktop app for SINTARuang",
   "main": "main.js",
+  "author": "SINTARuang",
   "scripts": {
     "start": "electron .",
     "build:win": "electron-builder --win nsis",
