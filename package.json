@@ -21,6 +21,12 @@
       "index.html",
       "styles.css"
     ],
+    "publish": {
+      "provider": "github",
+      "owner": "gunskyman",
+      "repo": "sintaruang-desktop",
+      "releaseType": "release"
+    },
     "win": {
       "target": "nsis"
     },
