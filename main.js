@@ -1,12 +1,14 @@
-const { app, BrowserWindow, Menu } = require("electron");
+const { app, BrowserWindow, Menu, shell } = require("electron");
 const path = require("path");
+
+const SINTA_URL = "https://sinta-evaluator-wykjnm-preview.freebuff.site";
 
 let mainWindow;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 900,
-    height: 640,
+    width: 1200,
+    height: 800,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
@@ -14,12 +16,34 @@ function createWindow() {
     },
   });
 
-  mainWindow.loadFile(path.join(__dirname, "index.html"));
+  mainWindow.loadURL(SINTA_URL);
+
+  // Buka tautan eksternal di browser default
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (!url.startsWith(SINTA_URL)) {
+      shell.openExternal(url);
+      return { action: "deny" };
+    }
+    return { action: "allow" };
+  });
 
   const menu = Menu.buildFromTemplate([
     {
       label: "File",
       submenu: [{ role: "quit" }],
+    },
+    {
+      label: "Navigasi",
+      submenu: [
+        {
+          label: "Muat ulang",
+          click: () => mainWindow.reload(),
+        },
+        {
+          label: "Beranda",
+          click: () => mainWindow.loadURL(SINTA_URL),
+        },
+      ],
     },
     {
       label: "Help",
@@ -31,7 +55,7 @@ function createWindow() {
             dialog.showMessageBox(mainWindow, {
               type: "info",
               title: "About",
-              message: "SINTARuang Desktop v1.0.2",
+              message: "SINTARuang Desktop v1.0.3",
             });
           },
         },
