@@ -35,8 +35,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: SINTARuang Desktop 1.0.2
+          tag_name: v1.0.3
+          name: SINTARuang Desktop 1.0.3
           files: |
             dist/*.exe
             dist/*.blockmap
