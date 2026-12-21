@@ -6,7 +6,7 @@
   "author": "SINTARuang",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis --publish always",
+    "build:win": "electron-builder --win nsis --publish never",
     "build:linux": "electron-builder --linux AppImage"
   },
   "build": {
@@ -21,12 +21,6 @@
       "index.html",
       "styles.css"
     ],
-    "publish": {
-      "provider": "github",
-      "owner": "gunskyman",
-      "repo": "sintaruang-desktop",
-      "releaseType": "release"
-    },
     "win": {
       "target": "nsis"
     },
