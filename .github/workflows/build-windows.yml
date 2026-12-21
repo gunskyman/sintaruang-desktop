@@ -18,6 +18,8 @@ jobs:
       - run: npm install
       - name: Build
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm run build:win *> build.log 2>&1
           $code = $LASTEXITCODE
