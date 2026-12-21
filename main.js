@@ -14,7 +14,7 @@ function createWindow() {
     },
   });
 
-  mainWindow.loadFile("index.html");
+  mainWindow.loadFile(path.join(__dirname, "index.html"));
 
   const menu = Menu.buildFromTemplate([
     {
@@ -31,7 +31,7 @@ function createWindow() {
             dialog.showMessageBox(mainWindow, {
               type: "info",
               title: "About",
-              message: "SINTARuang Desktop v1.0.0",
+              message: "SINTARuang Desktop v1.0.2",
             });
           },
         },
