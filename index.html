@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SINTARuang Desktop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>SINTARuang Desktop</h1>
+      <p>Aplikasi desktop sederhana yang bisa diunduh dan diinstal.</p>
+      <p id="info">Memuat...</p>
+      <button id="btn">Klik saya</button>
+      <p id="msg"></p>
+    </main>
+    <script>
+      const info = document.getElementById("info");
+      const msg = document.getElementById("msg");
+      info.textContent = "Platform: " + window.desktop.platform + " | Electron: " + window.desktop.version;
+      document.getElementById("btn").addEventListener("click", () => {
+        msg.textContent = "Halo dari SINTARuang Desktop!";
+      });
+    </script>
+  </body>
+</html>
